@@ -2682,8 +2682,28 @@ function computeSubRecipes() {
     });
 }
 
-function buildHomemadeSection() {
-    const list = Object.values(appData.raw_materials).filter(isHomemadeRm);
+function matchesRawMaterialSearch(rm, query) {
+    if (!query) return true;
+    return (
+        String(rm.name || '').toLowerCase().includes(query) ||
+        String(rm.category || '').toLowerCase().includes(query) ||
+        String(rm.code || '').toLowerCase().includes(query)
+    );
+}
+
+window.clearGlobalSearch = function() {
+    searchQuery = '';
+    const searchInput = document.getElementById('search-input');
+    if (searchInput) {
+        searchInput.value = '';
+        searchInput.focus();
+    }
+    renderCurrentTab();
+};
+
+function buildHomemadeSection(query = '') {
+    const allHomemade = Object.values(appData.raw_materials).filter(isHomemadeRm);
+    const list = query ? allHomemade.filter(rm => matchesRawMaterialSearch(rm, query)) : allHomemade;
     if (list.length === 0) return '';
     const cards = list.map(rm => {
         const price = rm.use_custom && rm.custom_price_display !== undefined ? rm.custom_price_display : rm.display_price;
@@ -2864,7 +2884,10 @@ window.removeSubRecipe = function() {
 // TAB 3: Market Price Manager & 7-Day Auto Sync
 // -------------------------------------------------------------------------
 function renderMarketPriceManager(container) {
-    const rms = Object.values(appData.raw_materials);
+    const allRms = Object.values(appData.raw_materials);
+    const q = searchQuery;
+    const rms = q ? allRms.filter(rm => matchesRawMaterialSearch(rm, q)) : allRms;
+    const safeQ = q.replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
 
     let html = `
         <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 md:p-5 mb-5">
@@ -2876,6 +2899,12 @@ function renderMarketPriceManager(container) {
                     <p class="text-xs text-slate-500 mt-0.5">
                         ทีมงานสามารถแก้ไขราคาซื้อจริงตามตลาดในพื้นที่ หรือเลือกใช้ราคาตลาดอัตโนมัติได้อิสระ
                     </p>
+                    ${q ? `
+                        <div class="mt-2 inline-flex items-center gap-2 text-xs bg-blue-50 text-blue-800 border border-blue-200 px-2.5 py-1 rounded-lg font-semibold">
+                            <span>🔍 ค้นหา "${safeQ}" พบ <strong>${rms.length}</strong> จาก ${allRms.length} รายการ</span>
+                            <button type="button" onclick="clearGlobalSearch()" class="text-blue-600 hover:text-blue-900 font-bold underline">ล้าง</button>
+                        </div>
+                    ` : ''}
                 </div>
                 <div class="flex items-center gap-2 w-full sm:w-auto">
                     <button onclick="simulate7DayMarketSync()" class="w-full sm:w-auto px-4 py-2 text-xs font-bold rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white shadow-md flex items-center justify-center gap-1.5 transition-all">
@@ -2884,7 +2913,7 @@ function renderMarketPriceManager(container) {
                 </div>
             </div>
         </div>
-        ${buildHomemadeSection()}
+        ${buildHomemadeSection(q)}
 
         <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-x-auto">
             <table class="w-full text-left text-xs text-slate-600 border-collapse">
@@ -2902,6 +2931,19 @@ function renderMarketPriceManager(container) {
                 </thead>
                 <tbody class="divide-y divide-slate-100">
     `;
+
+    if (rms.length === 0) {
+        html += `
+            <tr>
+                <td colspan="8" class="p-8 text-center text-slate-400">
+                    <div class="text-sm font-bold text-slate-500">ไม่พบวัตถุดิบที่ตรงกับ "${safeQ}"</div>
+                    <button type="button" onclick="clearGlobalSearch()" class="mt-2 px-3 py-1.5 text-xs font-bold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300">
+                        แสดงวัตถุดิบทั้งหมด (${allRms.length} รายการ)
+                    </button>
+                </td>
+            </tr>
+        `;
+    }
 
     rms.forEach(rm => {
         const changeBadge = rm.change_percent > 0 
