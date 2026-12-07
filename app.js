@@ -107,6 +107,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     await loadData();
+    if (window.MarketEngine) await MarketEngine.loadMarketBenchmarks();
+    if (window.PortionBalancer) PortionBalancer.ensureBaselines();
+    recalculateAllDishes();
     setupEventListeners();
     initRealtimeSync();
     renderAll();
@@ -271,19 +274,26 @@ function getCloudDelta() {
 
     const modifiedDishes = {};
     (appData.dishes || []).forEach(dish => {
-        if (dish.is_customized) {
+        if (dish.is_customized || dish.balancer_locked || dish.target_cost_pct !== undefined) {
             modifiedDishes[dish.id] = {
                 items: dish.items,
                 price: dish.price,
-                updated_at: dish.updated_at
+                updated_at: dish.updated_at,
+                balancer_locked: !!dish.balancer_locked,
+                target_cost_pct: dish.target_cost_pct,
+                is_customized: !!dish.is_customized
             };
         }
     });
 
     const pieceWeights = {};
+    const rmYields = {};
     Object.values(appData.raw_materials || {}).forEach(rm => {
         if (rm.piece_weight > 0 && rm.default_piece_weight) {
             pieceWeights[rm.id] = rm.piece_weight;
+        }
+        if (rm.yield_pct > 0 && rm.default_yield_pct && rm.yield_pct !== rm.default_yield_pct) {
+            rmYields[rm.id] = rm.yield_pct;
         }
     });
 
@@ -295,7 +305,11 @@ function getCloudDelta() {
         last_sync: appData.restaurant_info.last_market_sync,
         customPrices,
         pieceWeights,
+        rmYields,
         subRecipes,
+        vendorQuotes: appData.vendor_quotes || {},
+        marketOverrides: appData.market_overrides || {},
+        balancerConfig: appData.balancer_config || null,
         modifiedDishes
     };
 }
@@ -347,14 +361,48 @@ function applyCloudDelta(delta) {
         });
     }
 
+    if (delta.rmYields) {
+        Object.entries(delta.rmYields).forEach(([rmId, yp]) => {
+            const rm = appData.raw_materials[rmId];
+            if (rm && yp >= 10 && yp <= 100 && rm.yield_pct !== yp) {
+                rm.yield_pct = yp;
+                changed = true;
+            }
+        });
+    }
+
+    if (delta.vendorQuotes && typeof delta.vendorQuotes === 'object') {
+        appData.vendor_quotes = Object.assign({}, appData.vendor_quotes || {}, delta.vendorQuotes);
+        changed = true;
+    }
+
+    if (delta.marketOverrides && typeof delta.marketOverrides === 'object') {
+        appData.market_overrides = Object.assign({}, appData.market_overrides || {}, delta.marketOverrides);
+        if (window.MarketEngine) {
+            MarketEngine.loadMarketBenchmarks().then(() => {
+                recalculateAllDishes();
+                saveData(true);
+                renderAll();
+            });
+        }
+        changed = true;
+    }
+
+    if (delta.balancerConfig && typeof delta.balancerConfig === 'object') {
+        appData.balancer_config = Object.assign({}, appData.balancer_config || {}, delta.balancerConfig);
+        changed = true;
+    }
+
     if (delta.modifiedDishes) {
         Object.entries(delta.modifiedDishes).forEach(([dishId, dData]) => {
             const dish = appData.dishes.find(d => d.id === dishId);
             if (dish) {
-                if (dData.items) dish.items = dData.items;
-                if (dData.price) dish.price = dData.price;
+                if (dData.items && dData.is_customized !== false) dish.items = dData.items;
+                if (dData.price && dData.is_customized !== false) dish.price = dData.price;
                 if (dData.updated_at) dish.updated_at = dData.updated_at;
-                dish.is_customized = true;
+                if (dData.balancer_locked !== undefined) dish.balancer_locked = !!dData.balancer_locked;
+                if (dData.target_cost_pct !== undefined) dish.target_cost_pct = dData.target_cost_pct;
+                if (dData.is_customized !== false) dish.is_customized = true;
                 changed = true;
             }
         });
@@ -1199,8 +1247,11 @@ function buildCostAlertBanner() {
     };
     return `
         <details class="print:hidden mb-4 bg-amber-50 border border-amber-300 rounded-2xl p-3">
-            <summary class="cursor-pointer text-xs font-bold text-amber-900">
-                ⚠️ ${alerts.length} เมนูมีต้นทุนนอกเกณฑ์ ${COST_PCT_LOW}-${COST_PCT_HIGH}% (สูงเกิน ${high.length} • ต่ำกว่า ${low.length}) — แตะเพื่อดูรายการและปรับสเปก
+            <summary class="cursor-pointer text-xs font-bold text-amber-900 flex flex-wrap items-center justify-between gap-2">
+                <span>⚠️ ${alerts.length} เมนูมีต้นทุนนอกเกณฑ์ ${COST_PCT_LOW}-${COST_PCT_HIGH}% (สูงเกิน ${high.length} • ต่ำกว่า ${low.length}) — แตะเพื่อดูรายการและปรับสเปก</span>
+                <button type="button" onclick="event.preventDefault(); event.stopPropagation(); if(window.PortionBalancer) PortionBalancer.openModal();" class="px-2.5 py-1 rounded-lg bg-violet-700 hover:bg-violet-800 text-white font-bold text-[11px] shadow-xs">
+                    ⚖️ ปรับสัดส่วนหลักอัตโนมัติ
+                </button>
             </summary>
             <div class="mt-2 space-y-1.5 max-h-80 overflow-y-auto">
                 ${high.concat(low).map(row).join('')}
@@ -1816,8 +1867,12 @@ function renderCostAnalysis(container) {
                     </p>
                 </div>
                 <div class="flex items-center gap-2 flex-wrap text-xs">
+                    <button type="button" onclick="if(window.PortionBalancer) PortionBalancer.openModal()" class="px-3 py-1.5 bg-violet-700 hover:bg-violet-800 text-white rounded-xl font-bold shadow-xs flex items-center gap-1.5 transition-all">
+                        ⚖️ ปรับสัดส่วนหลักอัตโนมัติ
+                        ${window.PortionBalancer && PortionBalancer.getConfig().autoApplyOnPriceChange ? '<span class="px-1 rounded bg-emerald-400 text-slate-900 text-[9px] font-black">AUTO</span>' : ''}
+                    </button>
                     <span class="text-slate-600 bg-blue-50 px-3 py-1.5 rounded-lg border border-blue-200">
-                        💡 คลิกปุ่ม <strong class="text-blue-700">"ปรับสเปก"</strong> เพื่อแก้ไขสูตร เปิด/ปิดวัตถุดิบ หรือปรับราคาซื้อสด
+                        💡 คลิกปุ่ม <strong class="text-blue-700">"ปรับสเปก"</strong> เพื่อแก้ไขสูตร หรือ <strong class="text-violet-700">"⚖️"</strong> เพื่อปรับสัดส่วนหลักให้ตรงเป้า
                     </span>
                     ${!showDeliveryPrices ? `
                         <button onclick="toggleDeliveryMode(true)" class="px-2.5 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 rounded-lg font-bold transition-all">
@@ -1885,9 +1940,14 @@ function renderCostAnalysis(container) {
                         : '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800">⚠️ เกิน 40%</span>'}
                 </td>
                 <td class="p-3 text-center whitespace-nowrap">
-                    <button onclick="openDishEditor('${dish.id}')" class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-blue-50 text-blue-600 border border-blue-200 hover:bg-blue-100 transition-all">
-                        ✏️ ปรับสเปก
-                    </button>
+                    <div class="inline-flex items-center gap-1">
+                        <button onclick="openDishEditor('${dish.id}')" class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-blue-50 text-blue-600 border border-blue-200 hover:bg-blue-100 transition-all">
+                            ✏️ ปรับสเปก
+                        </button>
+                        <button type="button" onclick="if(window.PortionBalancer) PortionBalancer.quickBalanceDish('${dish.id}')" title="คำนวณปรับสัดส่วนวัตถุดิบหลักให้ตรงเป้ากำไร" class="px-2 py-1 text-xs font-bold rounded-lg bg-violet-50 text-violet-700 border border-violet-200 hover:bg-violet-100 transition-all">
+                            ⚖️
+                        </button>
+                    </div>
                 </td>
             </tr>
         `;
@@ -2338,6 +2398,9 @@ window.openDishEditor = function(dishId) {
                     <button type="button" onclick="closeDishEditor()" class="w-full sm:w-auto px-5 py-2.5 text-xs font-bold rounded-xl bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition-all">
                         ยกเลิก
                     </button>
+                    <button type="button" onclick="const _did='${currentEditingDish.id}'; closeDishEditor(); if(window.PortionBalancer) PortionBalancer.quickBalanceDish(_did);" class="w-full sm:w-auto px-4 py-2.5 text-xs font-bold rounded-xl bg-violet-50 border border-violet-300 text-violet-800 hover:bg-violet-100 transition-all">
+                        ⚖️ ปรับสัดส่วนให้ตรงเป้า
+                    </button>
                     <button type="button" onclick="saveDishEditor('${currentEditingDish.id}')" class="flex-1 py-2.5 text-xs font-bold rounded-xl bg-blue-600 hover:bg-blue-700 text-white shadow-md flex items-center justify-center gap-2 transition-all">
                         💾 บันทึก & อัปเดตซิงค์ทั่วระบบ (Global Sync)
                     </button>
@@ -2609,6 +2672,7 @@ window.saveDishEditor = function(dishId) {
     if (dishIndex !== -1) {
         currentEditingDish.is_customized = true;
         markDishUpdated(currentEditingDish);
+        if (window.PortionBalancer) PortionBalancer.syncDishBaselineFromCurrent(currentEditingDish);
         appData.dishes[dishIndex] = JSON.parse(JSON.stringify(currentEditingDish));
     }
 
@@ -2641,6 +2705,9 @@ window.saveDishEditor = function(dishId) {
         ? `บันทึกสูตร "${currentEditingDish.name}" พร้อมซิงค์ราคา ${updatedRmList.length} วัตถุดิบไปยังทุกเมนูที่เกี่ยวข้องแล้ว!`
         : `บันทึกสูตร "${currentEditingDish.name}" สำเร็จและซิงค์ข้อมูลเรียลไทม์แล้ว!`;
     showToast(syncMsg);
+    if (updatedRmList.length > 0 && window.PortionBalancer) {
+        PortionBalancer.onPricesChanged(updatedRmList.map(r => r.id));
+    }
 };
 
 // -------------------------------------------------------------------------
@@ -2884,6 +2951,10 @@ window.removeSubRecipe = function() {
 // TAB 3: Market Price Manager & 7-Day Auto Sync
 // -------------------------------------------------------------------------
 function renderMarketPriceManager(container) {
+    if (window.MarketEngine && typeof window.MarketEngine.render === 'function') {
+        window.MarketEngine.render(container);
+        return;
+    }
     const allRms = Object.values(appData.raw_materials);
     const q = searchQuery;
     const rms = q ? allRms.filter(rm => matchesRawMaterialSearch(rm, q)) : allRms;
@@ -3044,6 +3115,7 @@ window.togglePriceMode = function(rmId, useCustom) {
     if (window.CatalogSync) CatalogSync.pushRm(rm.id, 'price');
 
     showToast(`เปลี่ยนโหมดราคา "${rm.name}" เป็น ${useCustom ? 'ราคาตั้งเอง' : 'ราคาตลาดอัตโนมัติ'}`);
+    if (window.PortionBalancer) PortionBalancer.onPricesChanged([rm.id]);
 };
 
 window.updateCustomPrice = function(rmId, val) {
@@ -3082,6 +3154,7 @@ window.updateCustomPrice = function(rmId, val) {
     if (window.CatalogSync) CatalogSync.pushRm(rm.id, 'price');
 
     showToast(`อัปเดตราคาตั้งเองสำหรับ "${rm.name}" เป็น ${num} บาทแล้ว`);
+    if (window.PortionBalancer) PortionBalancer.onPricesChanged([rm.id]);
 };
 
 // -------------------------------------------------------------------------

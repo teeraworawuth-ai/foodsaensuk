@@ -79,10 +79,16 @@
 
     function priceFields(rm) {
         const custom = rm.use_custom && rm.custom_price_display !== undefined;
+        const bench = (rm.benchmark_price != null && Number(rm.benchmark_price) > 0)
+            ? r2(rm.benchmark_price)
+            : r2(rm.display_price || 0);
+        const mode = rm.price_source === 'bill' ? 'bill'
+            : rm.price_source === 'avg30' ? 'avg30'
+            : (custom ? 'custom' : 'market');
         return {
-            marketPrice: r2(rm.display_price || 0),
+            marketPrice: bench,
             customPrice: custom ? r2(rm.custom_price_display) : null,
-            priceMode: rm.price_source === 'bill' ? 'bill' : (custom ? 'custom' : 'market')
+            priceMode: mode
         };
     }
 
@@ -160,18 +166,21 @@
         const weighed = c.stockUnit === 'กก.' || c.stockUnit === 'ลิตร';
         const unit = c.stockUnit === 'กก.' ? 'g' : c.stockUnit === 'ลิตร' ? 'ml' : (c.costUnit || c.stockUnit || 'ชิ้น');
         const factor = weighed ? 1000 : 1;
-        const mp = Number(c.marketPrice) || 0;
-        const price = c.priceMode === 'custom' || c.priceMode === 'bill' ? Number(c.customPrice ?? c.billPrice ?? mp) : mp;
+        const mp = c.marketPrice != null ? Number(c.marketPrice) : 0;
+        const sp = c.stockPrice != null ? Number(c.stockPrice) : 0;
+        const isCustomMode = c.priceMode === 'custom' || c.priceMode === 'bill' || c.priceMode === 'avg30' || (mp === 0 && sp > 0);
+        const price = isCustomMode ? Number(c.customPrice ?? c.billPrice ?? sp ?? mp) : mp;
         return {
             id, name: c.name, category: CAT_BACK[c.category] || c.category || 'อื่นๆ',
-            unit, display_unit: c.stockUnit || unit, display_price: mp,
-            market_price: Math.round((mp / factor) * 10000) / 10000,
-            previous_price: mp, change_percent: 0,
+            unit, display_unit: c.stockUnit || unit, display_price: mp || price,
+            market_price: Math.round(((mp || price) / factor) * 10000) / 10000,
+            stock_price: sp > 0 ? sp : undefined,
+            previous_price: mp || price, change_percent: 0,
             last_updated: new Date().toISOString().split('T')[0],
-            use_custom: c.priceMode === 'custom' || c.priceMode === 'bill',
+            use_custom: isCustomMode,
             custom_price_display: price,
             custom_price: Math.round((price / factor) * 10000) / 10000,
-            price_source: c.priceMode === 'bill' ? 'bill' : undefined,
+            price_source: c.priceMode === 'bill' ? 'bill' : (c.priceMode === 'avg30' ? 'avg30' : (sp > 0 ? 'stock' : undefined)),
             from_stock: true,
             name_synced_at: c.nameUpdatedAt || 0,
             price_synced_at: c.priceUpdatedAt || 0
@@ -206,18 +215,27 @@
             }
             if ((c.priceUpdatedAt || 0) > (rm.price_synced_at || 0)) {
                 const u = unitInfo(rm);
-                if (typeof c.marketPrice === 'number' && c.marketPrice !== Number(rm.display_price)) {
+                if (typeof c.stockPrice === 'number' && c.stockPrice > 0) {
+                    rm.stock_price = c.stockPrice;
+                }
+                // Only update market display_price when updated by the cost app (never let Smart-Stocks overwrite benchmark!)
+                if (typeof c.marketPrice === 'number' && c.marketPrice > 0 && c.priceUpdatedBy !== 'stock' && c.marketPrice !== Number(rm.display_price)) {
                     rm.display_price = c.marketPrice;
                     rm.market_price = Math.round((c.marketPrice / u.factor) * 10000) / 10000;
                 }
-                if (c.priceMode === 'market') {
+                if (c.priceMode === 'market' && c.priceUpdatedBy !== 'stock') {
                     rm.use_custom = false;
                     rm.price_source = 'market';
                 } else if (c.customPrice != null) {
                     rm.use_custom = true;
                     rm.custom_price_display = c.customPrice;
                     rm.custom_price = Math.round((c.customPrice / u.factor) * 10000) / 10000;
-                    rm.price_source = c.priceMode === 'bill' ? 'bill' : 'custom';
+                    rm.price_source = c.priceMode === 'bill' ? 'bill' : (c.priceMode === 'avg30' ? 'avg30' : (c.priceUpdatedBy === 'stock' ? 'stock' : 'custom'));
+                } else if (c.priceUpdatedBy === 'stock' && typeof c.stockPrice === 'number' && c.stockPrice > 0) {
+                    rm.use_custom = true;
+                    rm.custom_price_display = c.stockPrice;
+                    rm.custom_price = Math.round((c.stockPrice / u.factor) * 10000) / 10000;
+                    rm.price_source = 'stock';
                 }
                 rm.price_synced_at = c.priceUpdatedAt;
                 changed = true;
@@ -283,14 +301,19 @@
     }
 
     function confirmBill(id) {
-        if (applyBill(id)) afterPriceChange(`✅ ใช้ราคาบิลจริงของ "${appData.raw_materials[id].name}" แล้ว ต้นทุนทุกเมนูที่เกี่ยวข้องอัปเดตแล้ว`);
+        if (applyBill(id)) {
+            afterPriceChange(`✅ ใช้ราคาบิลจริงของ "${appData.raw_materials[id].name}" แล้ว ต้นทุนทุกเมนูที่เกี่ยวข้องอัปเดตแล้ว`);
+            if (window.PortionBalancer) window.PortionBalancer.onPricesChanged([id]);
+        }
     }
     function confirmAllBills() {
         const list = getPending();
         if (list.length === 0) return;
         if (!confirm(`ใช้ราคาบิลจริงทั้งหมด ${list.length} รายการ?`)) return;
-        list.forEach(p => applyBill(p.id));
-        afterPriceChange(`✅ ใช้ราคาบิลจริง ${list.length} รายการแล้ว`);
+        const appliedIds = [];
+        list.forEach(p => { if (applyBill(p.id)) appliedIds.push(p.id); });
+        afterPriceChange(`✅ ใช้ราคาบิลจริง ${appliedIds.length} รายการแล้ว`);
+        if (appliedIds.length > 0 && window.PortionBalancer) window.PortionBalancer.onPricesChanged(appliedIds);
     }
     function skipBill(id) {
         const c = S.catalog[id];
@@ -431,7 +454,7 @@
 
     function rerenderIfPurchases() {
         updatePendingBadge();
-        if (typeof currentTab !== 'undefined' && currentTab === 'purchases') renderCurrentTab();
+        if (typeof currentTab !== 'undefined' && (currentTab === 'purchases' || currentTab === 'market-prices')) renderCurrentTab();
     }
 
     function decompress(b64) {

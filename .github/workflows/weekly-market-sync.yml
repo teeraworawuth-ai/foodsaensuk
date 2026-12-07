@@ -1,0 +1,51 @@
+name: Weekly Market Price Sync
+
+on:
+  schedule:
+    # Every Monday at 06:00 AM Bangkok time (UTC+7 = Sunday 23:00 UTC)
+    - cron: '0 23 * * 0'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Bypass ±60% outlier guard'
+        required: false
+        default: 'false'
+
+permissions:
+  contents: write
+
+jobs:
+  update-benchmarks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run weekly market benchmark updater
+        env:
+          MOC_PRICE_API_URL: ${{ secrets.MOC_PRICE_API_URL }}
+          MOC_API_KEY: ${{ secrets.MOC_API_KEY }}
+        run: |
+          FLAGS="--fetch --recalc"
+          if [ "${{ github.event.inputs.force }}" = "true" ]; then
+            FLAGS="$FLAGS --force"
+          fi
+          python scripts/update_market_benchmarks.py $FLAGS
+
+      - name: Commit updated benchmarks if changed
+        run: |
+          if git diff --quiet market_benchmarks.json market_benchmarks.js; then
+            echo "No benchmark price changes this week."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          DATE=$(TZ=Asia/Bangkok date +%Y-%m-%d)
+          git add market_benchmarks.json market_benchmarks.js
+          git commit -m "chore(market): weekly benchmark sync ($DATE)"
+          git push
