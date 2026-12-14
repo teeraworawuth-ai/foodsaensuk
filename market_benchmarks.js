@@ -4,7 +4,7 @@ window.MARKET_BENCHMARKS = {
     "version": "2026.12.1",
     "last_sync": "2026-12-07",
     "next_sync": "2026-12-14",
-    "last_checked": "2026-12-07",
+    "last_checked": "2026-12-14",
     "cadence_days": 7,
     "region": "ตลาดค้าส่งกลาง (ตลาดไท / สี่มุมเมือง / DIT / Makro) — อ้างอิงชลบุรี",
     "note": "รายการที่ติดป้าย web_verified อ้างอิงช่วงราคาจากแหล่งข้อมูลเปิดรอบ ธ.ค. 2026 ส่วนรายการอาหารทะเลไซส์เฉพาะ/ของแปรรูป (wholesale_est) แนะนำนำเข้าใบราคาส่งจากแพปลาท้องถิ่นเพื่อความแม่นยำสูงสุด",
@@ -25,14 +25,14 @@ window.MARKET_BENCHMARKS = {
       "history": [
         {
           "date": "2026-10-10",
-          "price": 240
+          "price": 240.0
         },
         {
           "date": "2026-12-07",
-          "price": 245
+          "price": 245.0
         }
       ],
-      "prev_price": 240,
+      "prev_price": 240.0,
       "prev_date": "2026-10-10",
       "change_percent": 2.1
     },
@@ -50,14 +50,14 @@ window.MARKET_BENCHMARKS = {
       "history": [
         {
           "date": "2026-10-10",
-          "price": 260
+          "price": 260.0
         },
         {
           "date": "2026-12-07",
-          "price": 340
+          "price": 340.0
         }
       ],
-      "prev_price": 260,
+      "prev_price": 260.0,
       "prev_date": "2026-10-10",
       "change_percent": 30.8
     },
@@ -75,14 +75,14 @@ window.MARKET_BENCHMARKS = {
       "history": [
         {
           "date": "2026-10-10",
-          "price": 220
+          "price": 220.0
         },
         {
           "date": "2026-12-07",
-          "price": 240
+          "price": 240.0
         }
       ],
-      "prev_price": 220,
+      "prev_price": 220.0,
       "prev_date": "2026-10-10",
       "change_percent": 9.1
     },
@@ -100,16 +100,16 @@ window.MARKET_BENCHMARKS = {
       "history": [
         {
           "date": "2026-10-10",
-          "price": 250
+          "price": 250.0
         },
         {
           "date": "2026-12-07",
-          "price": 255
+          "price": 255.0
         }
       ],
-      "prev_price": 250,
+      "prev_price": 250.0,
       "prev_date": "2026-10-10",
-      "change_percent": 2
+      "change_percent": 2.0
     },
     "RM_SQUID_BABY": {
       "price": 180,
@@ -124,16 +124,16 @@ window.MARKET_BENCHMARKS = {
       "history": [
         {
           "date": "2026-10-10",
-          "price": 240
+          "price": 240.0
         },
         {
           "date": "2026-12-07",
-          "price": 180
+          "price": 180.0
         }
       ],
-      "prev_price": 240,
+      "prev_price": 240.0,
       "prev_date": "2026-10-10",
-      "change_percent": -25
+      "change_percent": -25.0
     },
     "RM_SQUID_EGG": {
       "price": 280,
@@ -148,16 +148,16 @@ window.MARKET_BENCHMARKS = {
       "history": [
         {
           "date": "2026-10-10",
-          "price": 280
+          "price": 280.0
         },
         {
           "date": "2026-12-07",
-          "price": 280
+          "price": 280.0
         }
       ],
-      "prev_price": 280,
+      "prev_price": 280.0,
       "prev_date": "2026-10-10",
-      "change_percent": 0
+      "change_percent": 0.0
     },
     "RM_SEABASS": {
       "price": 115,
@@ -173,14 +173,14 @@ window.MARKET_BENCHMARKS = {
       "history": [
         {
           "date": "2026-10-10",
-          "price": 110
+          "price": 110.0
         },
         {
           "date": "2026-12-07",
-          "price": 115
+          "price": 115.0
         }
       ],
-      "prev_price": 110,
+      "prev_price": 110.0,
       "prev_date": "2026-10-10",
       "change_percent": 4.5
     },
@@ -197,16 +197,16 @@ window.MARKET_BENCHMARKS = {
       "history": [
         {
           "date": "2026-10-10",
-          "price": 230
+          "price": 230.0
         },
         {
           "date": "2026-12-07",
-          "price": 230
+          "price": 230.0
         }
       ],
-      "prev_price": 230,
+      "prev_price": 230.0,
       "prev_date": "2026-10-10",
-      "change_percent": 0
+      "change_percent": 0.0
     },
     "RM_CRAB_BLUE": {
       "price": 300,
@@ -222,16 +222,16 @@ window.MARKET_BENCHMARKS = {
       "history": [
         {
           "date": "2026-10-10",
-          "price": 240
+          "price": 240.0
         },
         {
           "date": "2026-12-07",
-          "price": 300
+          "price": 300.0
         }
       ],
-      "prev_price": 240,
+      "prev_price": 240.0,
       "prev_date": "2026-10-10",
-      "change_percent": 25
+      "change_percent": 25.0
     },
     "RM_CRAB_MEAT": {
       "price": 800,
@@ -246,16 +246,16 @@ window.MARKET_BENCHMARKS = {
       "history": [
         {
           "date": "2026-10-10",
-          "price": 800
+          "price": 800.0
         },
         {
           "date": "2026-12-07",
-          "price": 800
+          "price": 800.0
         }
       ],
-      "prev_price": 800,
+      "prev_price": 800.0,
       "prev_date": "2026-10-10",
-      "change_percent": 0
+      "change_percent": 0.0
     },
     "RM_CRAB_EGG_ROE": {
       "price": 85,
@@ -270,14 +270,14 @@ window.MARKET_BENCHMARKS = {
       "history": [
         {
           "date": "2026-10-10",
-          "price": 84
+          "price": 84.0
         },
         {
           "date": "2026-12-07",
-          "price": 85
+          "price": 85.0
         }
       ],
-      "prev_price": 84,
+      "prev_price": 84.0,
       "prev_date": "2026-10-10",
       "change_percent": 1.2
     },
@@ -294,16 +294,16 @@ window.MARKET_BENCHMARKS = {
       "history": [
         {
           "date": "2026-10-10",
-          "price": 550
+          "price": 550.0
         },
         {
           "date": "2026-12-07",
-          "price": 550
+          "price": 550.0
         }
       ],
-      "prev_price": 550,
+      "prev_price": 550.0,
       "prev_date": "2026-10-10",
-      "change_percent": 0
+      "change_percent": 0.0
     },
     "RM_OYSTER": {
       "price": 250,
@@ -318,16 +318,16 @@ window.MARKET_BENCHMARKS = {
       "history": [
         {
           "date": "2026-10-10",
-          "price": 250
+          "price": 250.0
         },
         {
           "date": "2026-12-07",
-          "price": 250
+          "price": 250.0
         }
       ],
-      "prev_price": 250,
+      "prev_price": 250.0,
       "prev_date": "2026-10-10",
-      "change_percent": 0
+      "change_percent": 0.0
     },
     "RM_COCKLE": {
       "price": 150,
@@ -343,14 +343,14 @@ window.MARKET_BENCHMARKS = {
       "history": [
         {
           "date": "2026-10-10",
-          "price": 130
+          "price": 130.0
         },
         {
           "date": "2026-12-07",
-          "price": 150
+          "price": 150.0
         }
       ],
-      "prev_price": 130,
+      "prev_price": 130.0,
       "prev_date": "2026-10-10",
       "change_percent": 15.4
     },
@@ -368,14 +368,14 @@ window.MARKET_BENCHMARKS = {
       "history": [
         {
           "date": "2026-10-10",
-          "price": 90
+          "price": 90.0
         },
         {
           "date": "2026-12-07",
-          "price": 80
+          "price": 80.0
         }
       ],
-      "prev_price": 90,
+      "prev_price": 90.0,
       "prev_date": "2026-10-10",
       "change_percent": -11.1
     },
@@ -392,16 +392,16 @@ window.MARKET_BENCHMARKS = {
       "history": [
         {
           "date": "2026-10-10",
-          "price": 320
+          "price": 320.0
         },
         {
           "date": "2026-12-07",
-          "price": 320
+          "price": 320.0
         }
       ],
-      "prev_price": 320,
+      "prev_price": 320.0,
       "prev_date": "2026-10-10",
-      "change_percent": 0
+      "change_percent": 0.0
     },
     "RM_SAND_FISH": {
       "price": 200,
@@ -416,16 +416,16 @@ window.MARKET_BENCHMARKS = {
       "history": [
         {
           "date": "2026-10-10",
-          "price": 200
+          "price": 200.0
         },
         {
           "date": "2026-12-07",
-          "price": 200
+          "price": 200.0
         }
       ],
-      "prev_price": 200,
+      "prev_price": 200.0,
       "prev_date": "2026-10-10",
-      "change_percent": 0
+      "change_percent": 0.0
     },
     "RM_MACKEREL_STEAK": {
       "price": 320,
@@ -440,16 +440,16 @@ window.MARKET_BENCHMARKS = {
       "history": [
         {
           "date": "2026-10-10",
-          "price": 320
+          "price": 320.0
         },
         {
           "date": "2026-12-07",
-          "price": 320
+          "price": 320.0
         }
       ],
-      "prev_price": 320,
+      "prev_price": 320.0,
       "prev_date": "2026-10-10",
-      "change_percent": 0
+      "change_percent": 0.0
     },
     "RM_GOURAMI": {
       "price": 200,
@@ -464,16 +464,16 @@ window.MARKET_BENCHMARKS = {
       "history": [
         {
           "date": "2026-10-10",
-          "price": 200
+          "price": 200.0
         },
         {
           "date": "2026-12-07",
-          "price": 200
+          "price": 200.0
         }
       ],
-      "prev_price": 200,
+      "prev_price": 200.0,
       "prev_date": "2026-10-10",
-      "change_percent": 0
+      "change_percent": 0.0
     },
     "RM_MUSSEL": {
       "price": 45,
@@ -488,16 +488,16 @@ window.MARKET_BENCHMARKS = {
       "history": [
         {
           "date": "2026-10-10",
-          "price": 100
+          "price": 100.0
         },
         {
           "date": "2026-12-07",
-          "price": 45
+          "price": 45.0
         }
       ],
-      "prev_price": 100,
+      "prev_price": 100.0,
       "prev_date": "2026-10-10",
-      "change_percent": -55
+      "change_percent": -55.0
     },
     "RM_PORK_CRISPY": {
       "price": 300,
@@ -512,16 +512,16 @@ window.MARKET_BENCHMARKS = {
       "history": [
         {
           "date": "2026-10-10",
-          "price": 300
+          "price": 300.0
         },
         {
           "date": "2026-12-07",
-          "price": 300
+          "price": 300.0
         }
       ],
-      "prev_price": 300,
+      "prev_price": 300.0,
       "prev_date": "2026-10-10",
-      "change_percent": 0
+      "change_percent": 0.0
     },
     "RM_PORK_BELLY": {
       "price": 177,
@@ -536,14 +536,14 @@ window.MARKET_BENCHMARKS = {
       "history": [
         {
           "date": "2026-10-10",
-          "price": 180
+          "price": 180.0
         },
         {
           "date": "2026-12-07",
-          "price": 177
+          "price": 177.0
         }
       ],
-      "prev_price": 180,
+      "prev_price": 180.0,
       "prev_date": "2026-10-10",
       "change_percent": -1.7
     },
@@ -560,16 +560,16 @@ window.MARKET_BENCHMARKS = {
       "history": [
         {
           "date": "2026-10-10",
-          "price": 150
+          "price": 150.0
         },
         {
           "date": "2026-12-07",
-          "price": 120
+          "price": 120.0
         }
       ],
-      "prev_price": 150,
+      "prev_price": 150.0,
       "prev_date": "2026-10-10",
-      "change_percent": -20
+      "change_percent": -20.0
     },
     "RM_PORK_SLICED": {
       "price": 138,
@@ -584,16 +584,16 @@ window.MARKET_BENCHMARKS = {
       "history": [
         {
           "date": "2026-10-10",
-          "price": 150
+          "price": 150.0
         },
         {
           "date": "2026-12-07",
-          "price": 138
+          "price": 138.0
         }
       ],
-      "prev_price": 150,
+      "prev_price": 150.0,
       "prev_date": "2026-10-10",
-      "change_percent": -8
+      "change_percent": -8.0
     },
     "RM_PORK_CARTILAGE": {
       "price": 125,
@@ -608,14 +608,14 @@ window.MARKET_BENCHMARKS = {
       "history": [
         {
           "date": "2026-10-10",
-          "price": 170
+          "price": 170.0
         },
         {
           "date": "2026-12-07",
-          "price": 125
+          "price": 125.0
         }
       ],
-      "prev_price": 170,
+      "prev_price": 170.0,
       "prev_date": "2026-10-10",
       "change_percent": -26.5
     },
@@ -632,14 +632,14 @@ window.MARKET_BENCHMARKS = {
       "history": [
         {
           "date": "2026-10-10",
-          "price": 95
+          "price": 95.0
         },
         {
           "date": "2026-12-07",
-          "price": 92
+          "price": 92.0
         }
       ],
-      "prev_price": 95,
+      "prev_price": 95.0,
       "prev_date": "2026-10-10",
       "change_percent": -3.2
     },
@@ -656,14 +656,14 @@ window.MARKET_BENCHMARKS = {
       "history": [
         {
           "date": "2026-10-10",
-          "price": 120
+          "price": 120.0
         },
         {
           "date": "2026-12-07",
-          "price": 100
+          "price": 100.0
         }
       ],
-      "prev_price": 120,
+      "prev_price": 120.0,
       "prev_date": "2026-10-10",
       "change_percent": -16.7
     },
@@ -680,14 +680,14 @@ window.MARKET_BENCHMARKS = {
       "history": [
         {
           "date": "2026-10-10",
-          "price": 140
+          "price": 140.0
         },
         {
           "date": "2026-12-07",
-          "price": 170
+          "price": 170.0
         }
       ],
-      "prev_price": 140,
+      "prev_price": 140.0,
       "prev_date": "2026-10-10",
       "change_percent": 21.4
     },
@@ -704,14 +704,14 @@ window.MARKET_BENCHMARKS = {
       "history": [
         {
           "date": "2026-10-10",
-          "price": 90
+          "price": 90.0
         },
         {
           "date": "2026-12-07",
-          "price": 62
+          "price": 62.0
         }
       ],
-      "prev_price": 90,
+      "prev_price": 90.0,
       "prev_date": "2026-10-10",
       "change_percent": -31.1
     },
@@ -752,14 +752,14 @@ window.MARKET_BENCHMARKS = {
       "history": [
         {
           "date": "2026-10-10",
-          "price": 11
+          "price": 11.0
         },
         {
           "date": "2026-12-07",
           "price": 9.5
         }
       ],
-      "prev_price": 11,
+      "prev_price": 11.0,
       "prev_date": "2026-10-10",
       "change_percent": -13.6
     },
@@ -776,16 +776,16 @@ window.MARKET_BENCHMARKS = {
       "history": [
         {
           "date": "2026-10-10",
-          "price": 10
+          "price": 10.0
         },
         {
           "date": "2026-12-07",
-          "price": 10
+          "price": 10.0
         }
       ],
-      "prev_price": 10,
+      "prev_price": 10.0,
       "prev_date": "2026-10-10",
-      "change_percent": 0
+      "change_percent": 0.0
     },
     "RM_JASMINE_RICE": {
       "price": 30,
@@ -800,16 +800,16 @@ window.MARKET_BENCHMARKS = {
       "history": [
         {
           "date": "2026-10-10",
-          "price": 30
+          "price": 30.0
         },
         {
           "date": "2026-12-07",
-          "price": 30
+          "price": 30.0
         }
       ],
-      "prev_price": 30,
+      "prev_price": 30.0,
       "prev_date": "2026-10-10",
-      "change_percent": 0
+      "change_percent": 0.0
     },
     "RM_GLASS_NOODLES": {
       "price": 70,
@@ -824,16 +824,16 @@ window.MARKET_BENCHMARKS = {
       "history": [
         {
           "date": "2026-10-10",
-          "price": 70
+          "price": 70.0
         },
         {
           "date": "2026-12-07",
-          "price": 70
+          "price": 70.0
         }
       ],
-      "prev_price": 70,
+      "prev_price": 70.0,
       "prev_date": "2026-10-10",
-      "change_percent": 0
+      "change_percent": 0.0
     },
     "RM_FLAT_NOODLES": {
       "price": 28,
@@ -848,16 +848,16 @@ window.MARKET_BENCHMARKS = {
       "history": [
         {
           "date": "2026-10-10",
-          "price": 28
+          "price": 28.0
         },
         {
           "date": "2026-12-07",
-          "price": 28
+          "price": 28.0
         }
       ],
-      "prev_price": 28,
+      "prev_price": 28.0,
       "prev_date": "2026-10-10",
-      "change_percent": 0
+      "change_percent": 0.0
     },
     "RM_INSTANT_NOODLES": {
       "price": 6.5,
@@ -872,14 +872,14 @@ window.MARKET_BENCHMARKS = {
       "history": [
         {
           "date": "2026-10-10",
-          "price": 7
+          "price": 7.0
         },
         {
           "date": "2026-12-07",
           "price": 6.5
         }
       ],
-      "prev_price": 7,
+      "prev_price": 7.0,
       "prev_date": "2026-10-10",
       "change_percent": -7.1
     },
@@ -896,16 +896,16 @@ window.MARKET_BENCHMARKS = {
       "history": [
         {
           "date": "2026-10-10",
-          "price": 320
+          "price": 320.0
         },
         {
           "date": "2026-12-07",
-          "price": 320
+          "price": 320.0
         }
       ],
-      "prev_price": 320,
+      "prev_price": 320.0,
       "prev_date": "2026-10-10",
-      "change_percent": 0
+      "change_percent": 0.0
     },
     "RM_CHINESE_OLIVE": {
       "price": 240,
@@ -920,16 +920,16 @@ window.MARKET_BENCHMARKS = {
       "history": [
         {
           "date": "2026-10-10",
-          "price": 240
+          "price": 240.0
         },
         {
           "date": "2026-12-07",
-          "price": 240
+          "price": 240.0
         }
       ],
-      "prev_price": 240,
+      "prev_price": 240.0,
       "prev_date": "2026-10-10",
-      "change_percent": 0
+      "change_percent": 0.0
     },
     "RM_PICKLED_RADISH": {
       "price": 80,
@@ -944,16 +944,16 @@ window.MARKET_BENCHMARKS = {
       "history": [
         {
           "date": "2026-10-10",
-          "price": 80
+          "price": 80.0
         },
         {
           "date": "2026-12-07",
-          "price": 80
+          "price": 80.0
         }
       ],
-      "prev_price": 80,
+      "prev_price": 80.0,
       "prev_date": "2026-10-10",
-      "change_percent": 0
+      "change_percent": 0.0
     },
     "RM_LIME_JUICE": {
       "price": 175,
@@ -969,14 +969,14 @@ window.MARKET_BENCHMARKS = {
       "history": [
         {
           "date": "2026-10-10",
-          "price": 200
+          "price": 200.0
         },
         {
           "date": "2026-12-07",
-          "price": 175
+          "price": 175.0
         }
       ],
-      "prev_price": 200,
+      "prev_price": 200.0,
       "prev_date": "2026-10-10",
       "change_percent": -12.5
     },
@@ -993,14 +993,14 @@ window.MARKET_BENCHMARKS = {
       "history": [
         {
           "date": "2026-10-10",
-          "price": 120
+          "price": 120.0
         },
         {
           "date": "2026-12-07",
-          "price": 98
+          "price": 98.0
         }
       ],
-      "prev_price": 120,
+      "prev_price": 120.0,
       "prev_date": "2026-10-10",
       "change_percent": -18.3
     },
@@ -1017,14 +1017,14 @@ window.MARKET_BENCHMARKS = {
       "history": [
         {
           "date": "2026-10-10",
-          "price": 35
+          "price": 35.0
         },
         {
           "date": "2026-12-07",
-          "price": 20
+          "price": 20.0
         }
       ],
-      "prev_price": 35,
+      "prev_price": 35.0,
       "prev_date": "2026-10-10",
       "change_percent": -42.9
     },
@@ -1041,16 +1041,16 @@ window.MARKET_BENCHMARKS = {
       "history": [
         {
           "date": "2026-10-10",
-          "price": 50
+          "price": 50.0
         },
         {
           "date": "2026-12-07",
-          "price": 22
+          "price": 22.0
         }
       ],
-      "prev_price": 50,
+      "prev_price": 50.0,
       "prev_date": "2026-10-10",
-      "change_percent": -56
+      "change_percent": -56.0
     },
     "RM_BRUSSELS": {
       "price": 35,
@@ -1065,14 +1065,14 @@ window.MARKET_BENCHMARKS = {
       "history": [
         {
           "date": "2026-10-10",
-          "price": 60
+          "price": 60.0
         },
         {
           "date": "2026-12-07",
-          "price": 35
+          "price": 35.0
         }
       ],
-      "prev_price": 60,
+      "prev_price": 60.0,
       "prev_date": "2026-10-10",
       "change_percent": -41.7
     },
@@ -1090,14 +1090,14 @@ window.MARKET_BENCHMARKS = {
       "history": [
         {
           "date": "2026-10-10",
-          "price": 80
+          "price": 80.0
         },
         {
           "date": "2026-12-07",
-          "price": 55
+          "price": 55.0
         }
       ],
-      "prev_price": 80,
+      "prev_price": 80.0,
       "prev_date": "2026-10-10",
       "change_percent": -31.2
     },
@@ -1114,14 +1114,14 @@ window.MARKET_BENCHMARKS = {
       "history": [
         {
           "date": "2026-10-10",
-          "price": 30
+          "price": 30.0
         },
         {
           "date": "2026-12-07",
-          "price": 25
+          "price": 25.0
         }
       ],
-      "prev_price": 30,
+      "prev_price": 30.0,
       "prev_date": "2026-10-10",
       "change_percent": -16.7
     },
@@ -1138,14 +1138,14 @@ window.MARKET_BENCHMARKS = {
       "history": [
         {
           "date": "2026-10-10",
-          "price": 70
+          "price": 70.0
         },
         {
           "date": "2026-12-07",
-          "price": 65
+          "price": 65.0
         }
       ],
-      "prev_price": 70,
+      "prev_price": 70.0,
       "prev_date": "2026-10-10",
       "change_percent": -7.1
     },
@@ -1163,14 +1163,14 @@ window.MARKET_BENCHMARKS = {
       "history": [
         {
           "date": "2026-10-10",
-          "price": 60
+          "price": 60.0
         },
         {
           "date": "2026-12-07",
-          "price": 55
+          "price": 55.0
         }
       ],
-      "prev_price": 60,
+      "prev_price": 60.0,
       "prev_date": "2026-10-10",
       "change_percent": -8.3
     },
@@ -1187,16 +1187,16 @@ window.MARKET_BENCHMARKS = {
       "history": [
         {
           "date": "2026-10-10",
-          "price": 150
+          "price": 150.0
         },
         {
           "date": "2026-12-07",
-          "price": 150
+          "price": 150.0
         }
       ],
-      "prev_price": 150,
+      "prev_price": 150.0,
       "prev_date": "2026-10-10",
-      "change_percent": 0
+      "change_percent": 0.0
     },
     "RM_MUSHROOM_STRAW": {
       "price": 52,
@@ -1211,16 +1211,16 @@ window.MARKET_BENCHMARKS = {
       "history": [
         {
           "date": "2026-10-10",
-          "price": 100
+          "price": 100.0
         },
         {
           "date": "2026-12-07",
-          "price": 52
+          "price": 52.0
         }
       ],
-      "prev_price": 100,
+      "prev_price": 100.0,
       "prev_date": "2026-10-10",
-      "change_percent": -48
+      "change_percent": -48.0
     },
     "RM_SAUCE_SEAFOOD": {
       "price": 130,
@@ -1235,16 +1235,16 @@ window.MARKET_BENCHMARKS = {
       "history": [
         {
           "date": "2026-10-10",
-          "price": 130
+          "price": 130.0
         },
         {
           "date": "2026-12-07",
-          "price": 130
+          "price": 130.0
         }
       ],
-      "prev_price": 130,
+      "prev_price": 130.0,
       "prev_date": "2026-10-10",
-      "change_percent": 0
+      "change_percent": 0.0
     },
     "RM_SAUCE_YUM": {
       "price": 140,
@@ -1259,16 +1259,16 @@ window.MARKET_BENCHMARKS = {
       "history": [
         {
           "date": "2026-10-10",
-          "price": 140
+          "price": 140.0
         },
         {
           "date": "2026-12-07",
-          "price": 140
+          "price": 140.0
         }
       ],
-      "prev_price": 140,
+      "prev_price": 140.0,
       "prev_date": "2026-10-10",
-      "change_percent": 0
+      "change_percent": 0.0
     },
     "RM_CURRY_SOUP_BASE": {
       "price": 40,
@@ -1283,16 +1283,16 @@ window.MARKET_BENCHMARKS = {
       "history": [
         {
           "date": "2026-10-10",
-          "price": 40
+          "price": 40.0
         },
         {
           "date": "2026-12-07",
-          "price": 40
+          "price": 40.0
         }
       ],
-      "prev_price": 40,
+      "prev_price": 40.0,
       "prev_date": "2026-10-10",
-      "change_percent": 0
+      "change_percent": 0.0
     },
     "RM_CHILI_PASTE_EGG_BASE": {
       "price": 150,
@@ -1307,16 +1307,16 @@ window.MARKET_BENCHMARKS = {
       "history": [
         {
           "date": "2026-10-10",
-          "price": 150
+          "price": 150.0
         },
         {
           "date": "2026-12-07",
-          "price": 150
+          "price": 150.0
         }
       ],
-      "prev_price": 150,
+      "prev_price": 150.0,
       "prev_date": "2026-10-10",
-      "change_percent": 0
+      "change_percent": 0.0
     },
     "RM_FRYING_OIL_PORTION": {
       "price": 52,
@@ -1331,16 +1331,16 @@ window.MARKET_BENCHMARKS = {
       "history": [
         {
           "date": "2026-10-10",
-          "price": 65
+          "price": 65.0
         },
         {
           "date": "2026-12-07",
-          "price": 52
+          "price": 52.0
         }
       ],
-      "prev_price": 65,
+      "prev_price": 65.0,
       "prev_date": "2026-10-10",
-      "change_percent": -20
+      "change_percent": -20.0
     }
   }
 };
